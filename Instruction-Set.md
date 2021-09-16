@@ -1,21 +1,20 @@
-
 |   Mnemonic   |        Opcode       |     Hex   |     Execution     |Z|C| Description |
 |:-------------|:-------------------:|:---------:|:------------------|:-:|:-:|:------------|
 |ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|||Adds the source general register to the destination general register and stores the result in the destination|
-|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)||||| |
-|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||||| |
-|SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)||||| |
-|ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I||||| |
-|ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)||||| |
-|SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I||||| |
-|SBBI R, I|0001 11RR RRRI III-|1C00-1FFF|R <- to10(R - I)||||| |
-|ADM Rd, Rs|0010 00dd ddds ssss|2000-23FF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||||| |
-|ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||||| |
+|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)||| |
+|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||| |
+|SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)||| |
+|ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I|-|C| |
+|ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)||| |
+|SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I||| |
+|SBBI R, I|0001 11RR RRRI III-|1C00-1FFF|R <- to10(R - I)||| |
+|ADM Rd, Rs|0010 00dd ddds ssss|2000-23FF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
+|ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
 |SBM Rd, Rs|0010 10dd ddds ssss|2800-2BFF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
 |SBBM Rd, Rs|0010 11dd ddds ssss|2C00-2FFF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
 |CMP Rd, Rs|0011 00dd ddds ssss|3000-33FF|X - R; С<-(X<R) Z<-(X=R)||| |
 |CPM Rd, Rs|0011 01dd ddds ssss|3400-37FF|(Xn+k … Xn+1 Xn) - (Rn Rn-1 … Rn-k); k = (Y - X%8); С<-(X<R) Z<-(X=R)||| |
-|CPI R, I|0011 10RR RRRI III-|3800-3BFF|R - I; С<-(R<I) Z<-(R=I)||| |
+|CPI R, I|0011 10RR RRRI III-|3800-3BFF|R - I; С<-(R<I) Z<-(R=I)|Z|C| |
 |LCRB|0011 110- ---B B---|3C00-3C18|curent_bank <- B||| |
 |LARB|0011 111- ---B B---|3E00-3E18|additional_bank <- B||| |
 |ANDI X, I|0100 00XX XXXI III-|4000-43FF|X <- X AND I||| |
@@ -57,9 +56,9 @@
 |IJMR R|1011 10RR RRR- ----|B800-BBFF|PC <- PC + R||| |
 |??NOP|1011 11-- ---- ----|BC00-BFFF|PC <- PC + 1||| |
 |JMP A|1100 AAAA AAAA AAAA|C000-СFFF|PC <- A||| |
-|JZ A|1101 00AA AAAA AAAA|D000-D3FF|if (Z=1) PC <- A+0x1800||| |
-|JNZ A|1101 01AA AAAA AAAA|D400-D7FF|if (Z=0) PC <- A+0x1800||| |
-|JC A|1101 10AA AAAA AAAA|D800-DBFF|if (C=1) PC <- A+0x1800||| |
-|JNC A|1101 11AA AAAA AAAA|DC00-DFFF|if (C=0) PC <- A+0x1800||| |
+|JZ A|1101 00AA AAAA AAAA|D000-D3FF|if (Z=1) PC <- A+0xC00|-|-| |
+|JNZ A|1101 01AA AAAA AAAA|D400-D7FF|if (Z=0) PC <- A+0xC00|-|-| |
+|JC A|1101 10AA AAAA AAAA|D800-DBFF|if (C=1) PC <- A+0xC00|-|-| |
+|JNC A|1101 11AA AAAA AAAA|DC00-DFFF|if (C=0) PC <- A+0xC00|-|-| |
 |BTJR R,I,a|1110 IIRR RRRa aaaa|E000-EFFF|if (R.b(I)) PC <- PC+a||| |
 |CPJR R,I,a|1111 IIRR RRRa aaaa|F000-FFFF|if (R=I) PC <- PC+a||| |
