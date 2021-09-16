@@ -1,9 +1,9 @@
 
-|   Mnemonic   |        Opcode       |     Hex   |     Execution     | Description |
-|:-------------|:-------------------:|:---------:|:------------------|:------------|
-|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|Adds the source general register to the destination general register and stores the result in the destination|
-|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)| |
-|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R| |
+|   Mnemonic   |        Opcode       |     Hex   |     Execution     |Z|C| Description |
+|:-------------|:-------------------:|:---------:|:------------------|:-:|:-:|:------------|
+|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|||Adds the source general register to the destination general register and stores the result in the destination|
+|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)||| |
+|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||| |
 |SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)| |
 |ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I| |
 |ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)| |
