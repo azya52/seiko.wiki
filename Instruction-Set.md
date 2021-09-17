@@ -9,7 +9,7 @@
 |SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I||| |
 |SBBI R, I|0001 11RR RRRI III-|1C00-1FFF|R <- to10(R - I)||| |
 |ADM Rd, Rs|0010 00dd ddds ssss|2000-23FF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
-|ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
+|ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|(R<sub>d</sub> .. R<sub>d+k</sub>) <- to10(R<sub>d</sub> .. R<sub>d+k</sub>) + to10(R<sub>s-k</sub> .. R<sub>s</sub>); k = (R<sub>s</sub> % 8)-(R<sub>d</sub> % 8)|-|C|Adds two registers range in BCD format. Sources and result in little-endian BCD.|
 |SBM Rd, Rs|0010 10dd ddds ssss|2800-2BFF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
 |SBBM Rd, Rs|0010 11dd ddds ssss|2C00-2FFF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
 |CMP Rd, Rs|0011 00dd ddds ssss|3000-33FF|Rd - Rs; С<-(Rd<Rs) Z<-(Rd=Rs)|Z|C| |
