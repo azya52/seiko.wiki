@@ -12,7 +12,7 @@
 |ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
 |SBM Rd, Rs|0010 10dd ddds ssss|2800-2BFF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
 |SBBM Rd, Rs|0010 11dd ddds ssss|2C00-2FFF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
-|CMP Rd, Rs|0011 00dd ddds ssss|3000-33FF|X - R; С<-(X<R) Z<-(X=R)||| |
+|CMP Rd, Rs|0011 00dd ddds ssss|3000-33FF|Rd - Rs; С<-(Rd<Rs) Z<-(Rd=Rs)|Z|C| |
 |CPM Rd, Rs|0011 01dd ddds ssss|3400-37FF|(Xn+k … Xn+1 Xn) - (Rn Rn-1 … Rn-k); k = (Y - X%8); С<-(X<R) Z<-(X=R)||| |
 |CPI R, I|0011 10RR RRRI III-|3800-3BFF|R - I; С<-(R<I) Z<-(R=I)|Z|C| |
 |LCRB|0011 110- ---B B---|3C00-3C18|curent_bank <- B||| |
