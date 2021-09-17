@@ -1,9 +1,9 @@
 |   Mnemonic   |        Opcode       |     Hex   |     Execution     |Z|C| Description |
 |:-------------|:-------------------:|:---------:|:------------------|:-:|:-:|:------------|
 |ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd ← Rd + Rs|-|C|Adds two registers and stores the result in the destination register Rd|
-|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|Rd ← to10(Rd + Rs);<br>C ← (Rd + Rs > 9) |-|C|Adds two registers, decimal adjusts result and stores it in the destination register Rd|
-|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||| |
-|SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)||| |
+|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|Rd ← to10(Rd + Rs);<br>C ← (Rd + Rs) > 9 |-|C|Adds two registers, decimal adjusts result and stores it in the destination register Rd|
+|SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|Rd ← Rd - Rs|Z|C|Subtracts two registers and stores the result in the destination register Rd|
+|SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|Rd ← to10(Rd - Rs)|Z|C|Subtracts two registers, decimal adjusts result and stores it in the destination register Rd|
 |ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I|-|C| |
 |ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)||| |
 |SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I||| |
