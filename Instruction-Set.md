@@ -1,7 +1,7 @@
 |   Mnemonic   |        Opcode       |     Hex   |     Execution     |Z|C| Description |
 |:-------------|:-------------------:|:---------:|:------------------|:-:|:-:|:------------|
-|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|-|C|Adds the source general register to the destination general register and stores the result in the destination|
-|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)||| |
+|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd ← Rd + Rs|-|C|Adds two registers and stores the result in the destination register Rd|
+|ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|Rd ← to10(Rd + Rs);<br>C ← (Rd + Rs > 9) |-|C|Adds two registers, decimal adjusts result and stores it in the destination register Rd|
 |SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||| |
 |SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)||| |
 |ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I|-|C| |
