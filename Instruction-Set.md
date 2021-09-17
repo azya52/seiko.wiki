@@ -1,6 +1,6 @@
 |   Mnemonic   |        Opcode       |     Hex   |     Execution     |Z|C| Description |
 |:-------------|:-------------------:|:---------:|:------------------|:-:|:-:|:------------|
-|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|||Adds the source general register to the destination general register and stores the result in the destination|
+|ADD Rd, Rs|0000 00dd ddds ssss|0000-03FF|Rd <- Rd + Rs|-|C|Adds the source general register to the destination general register and stores the result in the destination|
 |ADB Rd, Rs|0000 01dd ddds ssss|0400-07FF|X <- to10(X + R)||| |
 |SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|X <- X - R||| |
 |SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|X <- to10(X - R)||| |
