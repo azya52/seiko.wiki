@@ -26,11 +26,9 @@
 |DECB R, r|0100 11RR RRR1 1rrr|4C18-4FFF|(r … R) <- to10((r … R) - 1)||| |
 |RSHM R, r|0101 00RR RRR- 0rrr|5000-53FF|R <- (R-1) … r <- (r-1)||| |
 |LSHM R, r|0101 00RR RRR- 1rrr|5000-53FF|r <- (r+1) … R <- (R+1)||| |
-|IN R, S|0101 01RR RRR- SSSS|5400-57FF|R <- IO||| |
-|||5800-5BFF|||| |
-||0101 1100 0100 1111|5C4F|||| |
-||0101 1100 1000 1111|5C8F|||| |
-||0101 1101 0000 1111|5D0F|||| |
+|IN Rd, IOs|0101 01dd ddd- ssss|5400-57FF|Rd <- IOs||| |
+|OUT IOd, Rs|0101 10ss sss- dddd|5800-5BFF|IOd <- Rs||| |
+|OUTI IOd, I|0101 11ii ii-- dddd|5C00-5FFF|IOd <- I||| |
 |PSAM R, r|0110 00RR RRR0 -rrr|6000-63EF|SA <- (r … R); r-R>=2||| |
 |PLAM R, r|0110 00RR RRR1 -rrr|6010-63FF|LA <- (r … R); r-R>=1||| |
 |LDSM R, r|0110 01RR RRR- 1rrr|6408-6FEF|(R..r) <- (SA)SRAM; SA <- SA+(r-(R mod 8))||| |
