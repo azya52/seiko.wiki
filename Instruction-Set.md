@@ -5,18 +5,18 @@
 |SUB Rd, Rs|0000 10dd ddds ssss|0800-0BFF|Rd ← Rd - Rs|Z|C|Subtracts two registers and stores the result in the destination register Rd|
 |SBB Rd, Rs|0000 11dd ddds ssss|0C00-0FFF|Rd ← to10(Rd - Rs);<br>C ← (Rs - Rd) % 16 > 9|Z|C|Subtracts two registers, decimal adjusts result and stores it in the destination register Rd|
 |ADI R, I|0001 00RR RRRI III-|1000-13FF|R <- R + I|-|C| |
-|ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)||| |
-|SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I||| |
-|SBBI R, I|0001 11RR RRRI III-|1C00-1FFF|R <- to10(R - I)||| |
-|ADM Rd, Rs|0010 00dd ddds ssss|2000-23FF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
+|ADBI R, I|0001 01RR RRRI III-|1400-17FF|R <- to10(R + I)|-|C| |
+|SBI R, I|0001 10RR RRRI III-|1800-1BFF|R <- R - I|Z|C| |
+|SBBI R, I|0001 11RR RRRI III-|1C00-1FFF|R <- to10(R - I)|Z|C| |
+|ADM Rd, Rs|0010 00dd ddds ssss|2000-23FF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) + (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)|-|C| |
 |ADBM Rd, Rs|0010 01dd ddds ssss|2400-27FF|[Rd .. R(d+k)] <- to10([Rd .. R(d+k)] + [R(s-k) .. Rs]);<br> k = s%8 - d%8;<br> R((i+1)/8) == R(i/8)|-|C|Adds two registers range in BCD format. Sources and result in little-endian BCD.|
-|SBM Rd, Rs|0010 10dd ddds ssss|2800-2BFF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)||| |
-|SBBM Rd, Rs|0010 11dd ddds ssss|2C00-2FFF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)||| |
+|SBM Rd, Rs|0010 10dd ddds ssss|2800-2BFF|(Rd+k … Rd+1, Rd) <- (Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k); k = ((Rs-Rd) MOD 8)|Z|C| |
+|SBBM Rd, Rs|0010 11dd ddds ssss|2C00-2FFF|(Rd+k … Rd+1, Rd) <- to10((Rd+k … Rd+1, Rd) - (Rs, Rs-1 … Rs-k)); k = ((Rs-Rd) MOD 8)|Z|C| |
 |CMP Rd, Rs|0011 00dd ddds ssss|3000-33FF|Rd - Rs; С<-(Rd<Rs) Z<-(Rd=Rs)|Z|C| |
-|CPM Rd, Rs|0011 01dd ddds ssss|3400-37FF|(Xn+k … Xn+1 Xn) - (Rn Rn-1 … Rn-k); k = (Y - X%8); С<-(X<R) Z<-(X=R)||| |
+|CPM Rd, Rs|0011 01dd ddds ssss|3400-37FF|(Xn+k … Xn+1 Xn) - (Rn Rn-1 … Rn-k); k = (Y - X%8); С<-(X<R) Z<-(X=R)|Z|C| |
 |CPI R, I|0011 10RR RRRI III-|3800-3BFF|R - I; С<-(R<I) Z<-(R=I)|Z|C| |
-|LCRB|0011 110- ---B B---|3C00-3C18|curent_bank <- B||| |
-|LARB|0011 111- ---B B---|3E00-3E18|additional_bank <- B||| |
+|LCRB|0011 110- ---B B---|3C00-3C18|curent_bank <- B|-|-| |
+|LARB|0011 111- ---B B---|3E00-3E18|additional_bank <- B|-|-| |
 |ANDI X, I|0100 00XX XXXI III-|4000-43FF|X <- X AND I||| |
 |ORI X, I|0100 01XX XXXI III-|4400-47FF|X <- X OR I||| |
 |XORI X, I|0100 10XX XXXI III-|4800-4BFF|X <- X XOR I||| |
@@ -49,7 +49,7 @@
 |MVCA R, E|1001 10RR RRRE EEEE|9800-9BFF|C( X ) <- A( E )||| |
 |MVCAM R, E|1001 11RR RRRE EEEE|9C00-9FFF|C(R … R+(E mod 8)) <- A(E-(R mod 8) … E)||| |
 |CALL A|1010 AAAA AAAA AAAA|A000-AFFF|PC <- A; STACK <- PC+1|-|-| |
-|RET|1011 0000 0000 0000|B000|PC <- STACK||| |
+|RET|1011 0000 0000 0000|B000|PC <- STACK|-|-| |
 |CPFJR R,a|1011 01RR RRRa aaaa|B400-B7FF|if (R=4) PC <- PC+a||| |
 |IJMR R|1011 10RR RRR- ----|B800-BBFF|PC <- PC + R||| |
 |??NOP|1011 11-- ---- ----|BC00-BFFF|PC <- PC + 1||| |
