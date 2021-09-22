@@ -33,30 +33,30 @@
 |PLAM R, r|0110 00RR RRR1 -rrr|6010-63FF|LA <- (r … R); r-R>=1|-|-| |
 |LDSM R, r|0110 01RR RRR- 1rrr|6408-6FEF|(R..r) <- (SA)SRAM; SA <- SA+(r-(R mod 8))|-|-| |
 |STSM R, r|0110 01RR RRR- 0rrr|6400-6FFF|(SA)SRAM <- (R..r); SA <- SA+(r-(R mod 8))|-|-| |
-|STLM R, r|0110 10RR RRR- -rrr|6800-6BFF|(LA)LCDRAM<-(R … r); LA<-LA+(r-(R mod 8))||| |
-|STL R|0110 11RR RRR- ----|6C00-6FE0|(LA)LCDRAM <- R & 0x30; LA <- LA+1||| |
-|PSAI I|0111 0III IIII IIII|7000-77FF|SA <- I||| |
-|PLAI I|0111 10HH HHL- -LLL|7800-7BE7|LA <- I||| |
-|STLI I|0111 11HH HHL1 0LLL|7C10-7FF7|(LA)LCDRAM <- I; LA <- LA+1||| |
-||0111 11-- ---0 0---||||| |
-||0111 11HH HHL1 1LLL||||| |
-|MOV Rd, Rs|1000 00dd ddds ssss|8000-83FF|Rd <- Rs||| |
-|MOVM Rd, Rs|1000 01dd ddds ssss|8400-87FF|(X … X+(R mod 8)) <- (R-(X mod 8) … R)||| |
-|LDI R, I|1000 10RR RRRI III-|8800-8BFF|Rn <- I||| |
-|CLRM R, r|1000 11RR RRR- -rrr|8C00-8FFF|(R … r) <- 0||| |
-|MVAC E, R|1001 00EE EEER RRRR|9000-93FF|A( E ) <- C( R )||| |
-|MVACM E, R|1001 01EE EEER RRRR|9400-97FF|A(E … E+(R mod 8)) <- C(R-(E mod 8) … R)||| |
-|MVCA R, E|1001 10RR RRRE EEEE|9800-9BFF|C( X ) <- A( E )||| |
-|MVCAM R, E|1001 11RR RRRE EEEE|9C00-9FFF|C(R … R+(E mod 8)) <- A(E-(R mod 8) … E)||| |
+|STLM R, r|0110 10RR RRR- -rrr|6800-6BFF|(LA)LCDRAM<-(R … r); LA<-LA+(r-(R mod 8))|-|-| |
+|STL R|0110 11RR RRR- ----|6C00-6FE0|(LA)LCDRAM <- R & 0x30; LA <- LA+1|-|-| |
+|PSAI I|0111 0III IIII IIII|7000-77FF|SA <- I|-|-| |
+|PLAI I|0111 10HH HHL- -LLL|7800-7BE7|LA <- I|-|-| |
+|STLI I|0111 11HH HHL1 0LLL|7C10-7FF7|(LA)LCDRAM <- I; LA <- LA+1|-|-| |
+||0111 11-- ---0 0---|||-|-| |
+||0111 11HH HHL1 1LLL|||-|-| |
+|MOV Rd, Rs|1000 00dd ddds ssss|8000-83FF|Rd <- Rs|-|-| |
+|MOVM Rd, Rs|1000 01dd ddds ssss|8400-87FF|(X … X+(R mod 8)) <- (R-(X mod 8) … R)|-|-| |
+|LDI R, I|1000 10RR RRRI III-|8800-8BFF|Rn <- I|-|-| |
+|CLRM R, r|1000 11RR RRR- -rrr|8C00-8FFF|(R … r) <- 0|-|-| |
+|MVAC E, R|1001 00EE EEER RRRR|9000-93FF|A( E ) <- C( R )|-|-| |
+|MVACM E, R|1001 01EE EEER RRRR|9400-97FF|A(E … E+(R mod 8)) <- C(R-(E mod 8) … R)|-|-| |
+|MVCA R, E|1001 10RR RRRE EEEE|9800-9BFF|C( X ) <- A( E )|-|-| |
+|MVCAM R, E|1001 11RR RRRE EEEE|9C00-9FFF|C(R … R+(E mod 8)) <- A(E-(R mod 8) … E)|-|-| |
 |CALL A|1010 AAAA AAAA AAAA|A000-AFFF|PC <- A; STACK <- PC+1|-|-| |
 |RET|1011 0000 0000 0000|B000|PC <- STACK|-|-| |
-|CPFJR R,a|1011 01RR RRRa aaaa|B400-B7FF|if (R=4) PC <- PC+a||| |
-|IJMR R|1011 10RR RRR- ----|B800-BBFF|PC <- PC + R||| |
+|CPFJR R,a|1011 01RR RRRa aaaa|B400-B7FF|if (R=4) PC <- PC+a|-|-| |
+|IJMR R|1011 10RR RRR- ----|B800-BBFF|PC <- PC + R|-|-| |
 |??NOP|1011 11-- ---- ----|BC00-BFFF|PC <- PC + 1||| |
-|JMP A|1100 AAAA AAAA AAAA|C000-СFFF|PC <- A||| |
+|JMP A|1100 AAAA AAAA AAAA|C000-СFFF|PC <- A|-|-| |
 |JZ A|1101 00AA AAAA AAAA|D000-D3FF|if (Z=1) PC <- A+0xC00|-|-| |
 |JNZ A|1101 01AA AAAA AAAA|D400-D7FF|if (Z=0) PC <- A+0xC00|-|-| |
 |JC A|1101 10AA AAAA AAAA|D800-DBFF|if (C=1) PC <- A+0xC00|-|-| |
 |JNC A|1101 11AA AAAA AAAA|DC00-DFFF|if (C=0) PC <- A+0xC00|-|-| |
-|BTJR R,I,a|1110 IIRR RRRa aaaa|E000-EFFF|if (R.b(I)) PC <- PC+a||| |
-|CPJR R,I,a|1111 IIRR RRRa aaaa|F000-FFFF|if (R=I) PC <- PC+a||| |
+|BTJR R,I,a|1110 IIRR RRRa aaaa|E000-EFFF|if (R.b(I)) PC <- PC+a|-|-| |
+|CPJR R,I,a|1111 IIRR RRRa aaaa|F000-FFFF|if (R=I) PC <- PC+a|-|-| |
