@@ -17,16 +17,16 @@
 |CPI R, I|0011 10RR RRRI III-|3800-3BFF|R - I; С<-(R<I) Z<-(R=I)|Z|C| |
 |LCRB|0011 110- ---B B---|3C00-3C18|curent_bank <- B|-|-| |
 |LARB|0011 111- ---B B---|3E00-3E18|additional_bank <- B|-|-| |
-|ANDI X, I|0100 00XX XXXI III-|4000-43FF|X <- X AND I||| |
-|ORI X, I|0100 01XX XXXI III-|4400-47FF|X <- X OR I||| |
-|XORI X, I|0100 10XX XXXI III-|4800-4BFF|X <- X XOR I||| |
-|INC R, r|0100 11RR RRR0 0rrr|4C00-4FE7|(r … R) <- (r … R) + 1||| |
-|INCB R, r|0100 11RR RRR0 1rrr|4C08-4FEF|(r … R) <- to10((r … R) + 1)||| |
-|DEC R, r|0100 11RR RRR1 0rrr|4С10-4FF7|(r … R) <- (r … R) - 1||| |
-|DECB R, r|0100 11RR RRR1 1rrr|4C18-4FFF|(r … R) <- to10((r … R) - 1)||| |
-|RSHM R, r|0101 00RR RRR- 0rrr|5000-53FF|R <- (R-1) … r <- (r-1)||| |
-|LSHM R, r|0101 00RR RRR- 1rrr|5000-53FF|r <- (r+1) … R <- (R+1)||| |
-|IN Rd, IOs|0101 01dd ddd- ssss|5400-57FF|Rd <- IOs||| |
+|ANDI X, I|0100 00XX XXXI III-|4000-43FF|X <- X AND I|Z|-| |
+|ORI X, I|0100 01XX XXXI III-|4400-47FF|X <- X OR I|-|-| |
+|XORI X, I|0100 10XX XXXI III-|4800-4BFF|X <- X XOR I|-|-| |
+|INC R, r|0100 11RR RRR0 0rrr|4C00-4FE7|(r … R) <- (r … R) + 1|-|C| |
+|INCB R, r|0100 11RR RRR0 1rrr|4C08-4FEF|(r … R) <- to10((r … R) + 1)|-|C| |
+|DEC R, r|0100 11RR RRR1 0rrr|4С10-4FF7|(r … R) <- (r … R) - 1|Z|C| |
+|DECB R, r|0100 11RR RRR1 1rrr|4C18-4FFF|(r … R) <- to10((r … R) - 1)|Z|C| |
+|RSHM R, r|0101 00RR RRR- 0rrr|5000-53FF|R <- (R-1) … r <- (r-1)|-|-| |
+|LSHM R, r|0101 00RR RRR- 1rrr|5000-53FF|r <- (r+1) … R <- (R+1)|-|-| |
+|IN Rd, IOs|0101 01dd ddd- ssss|5400-57FF|Rd <- IOs|-|-| |
 |OUT IOd, Rs|0101 10ss sss- dddd|5800-5BFF|IOd <- Rs||| |
 |OUTI IOd, I|0101 11ii ii-- dddd|5C00-5FFF|IOd <- I||| |
 |PSAM R, r|0110 00RR RRR0 -rrr|6000-63EF|SA <- (r … R); r-R>=2||| |
