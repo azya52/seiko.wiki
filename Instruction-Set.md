@@ -29,8 +29,8 @@
 |IN Rd, IOs|0101 01dd ddd- ssss|5400-57FF|Rd <- IOs|-|-| |
 |OUT IOd, Rs|0101 10ss sss- dddd|5800-5BFF|IOd <- Rs||| |
 |OUTI IOd, I|0101 11ii ii-- dddd|5C00-5FFF|IOd <- I||| |
-|PSAM R, r|0110 00RR RRR0 -rrr|6000-63EF|SA <- (r … R); r-R>=2||| |
-|PLAM R, r|0110 00RR RRR1 -rrr|6010-63FF|LA <- (r … R); r-R>=1||| |
+|PSAM R, r|0110 00RR RRR0 -rrr|6000-63EF|SA <- (r … R); r-R>=2|-|-| |
+|PLAM R, r|0110 00RR RRR1 -rrr|6010-63FF|LA <- (r … R); r-R>=1|-|-| |
 |LDSM R, r|0110 01RR RRR- 1rrr|6408-6FEF|(R..r) <- (SA)SRAM; SA <- SA+(r-(R mod 8))||| |
 |STSM R, r|0110 01RR RRR- 0rrr|6400-6FFF|(SA)SRAM <- (R..r); SA <- SA+(r-(R mod 8))||| |
 |STLM R, r|0110 10RR RRR- -rrr|6800-6BFF|(LA)LCDRAM<-(R … r); LA<-LA+(r-(R mod 8))||| |
