@@ -34,12 +34,12 @@
 |LDSM R, r|0110 01RR RRR- 1rrr|6408-6FEF|(R..r) <- (SA)SRAM; SA <- SA+(r-(R mod 8))|-|-| |
 |STSM R, r|0110 01RR RRR- 0rrr|6400-6FFF|(SA)SRAM <- (R..r); SA <- SA+(r-(R mod 8))|-|-| |
 |STLM R, r|0110 10RR RRR- -rrr|6800-6BFF|(LA)LCDRAM<-(R … r); LA<-LA+(r-(R mod 8))|-|-| |
-|STL R|0110 11RR RRR- ----|6C00-6FE0|(LA)LCDRAM <- R & 0x30; LA <- LA+1|-|-| |
-|PSAI I|0111 0III IIII IIII|7000-77FF|SA <- I|-|-| |
-|PLAI I|0111 10HH HHL- -LLL|7800-7BE7|LA <- I|-|-| |
-|STLI I|0111 11HH HHL1 0LLL|7C10-7FF7|(LA)LCDRAM <- I; LA <- LA+1|-|-| |
-|STLS|0111 11-- ---0 0---|7C00-7FE7|(LA) ← (SA)<br> LA ← LA+1<br> SA ← SA+1|-|-| |
-||0111 11HH HHL1 1LLL|||-|-| |
+|STL R|0110 11ss sss- ----|6C00-6FE0|(LA)LCDRAM ← Rs & 0x30<br> LA ← LA+1|-|-| |
+|PSAI I|0111 0iii iiii iiii|7000-77FF|SA ← i|-|-| |
+|PLAI I|0111 10ii iii- -iii|7800-7BE7|LA ← i|-|-| |
+|STLI I|0111 11ii iii1 0iii|7C10-7FF7|(LA)LCDRAM <- i<br> LA <- LA+1|-|-| |
+|STLS|0111 11-- ---0 0---|7C00-7FE7|(LA) ← (SA)<br>LA ← LA+1<br>SA ← SA+1|-|-| |
+||0111 11ii iii1 1iii||LA ← i<br>(LA) ← i<br>LA ← LA+1|-|-| |
 |MOV Rd, Rs|1000 00dd ddds ssss|8000-83FF|Rd <- Rs|-|-| |
 |MOVM Rd, Rs|1000 01dd ddds ssss|8400-87FF|(X … X+(R mod 8)) <- (R-(X mod 8) … R)|-|-| |
 |LDI R, I|1000 10RR RRRI III-|8800-8BFF|Rn <- I|-|-| |
