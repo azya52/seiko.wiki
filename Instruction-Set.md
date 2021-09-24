@@ -38,7 +38,7 @@
 |PSAI I|0111 0III IIII IIII|7000-77FF|SA <- I|-|-| |
 |PLAI I|0111 10HH HHL- -LLL|7800-7BE7|LA <- I|-|-| |
 |STLI I|0111 11HH HHL1 0LLL|7C10-7FF7|(LA)LCDRAM <- I; LA <- LA+1|-|-| |
-||0111 11-- ---0 0---|||-|-| |
+|STLS|0111 11-- ---0 0---|7C00-7FE7|(LA) ← (SA)<br> LA ← LA+1<br> SA ← SA+1|-|-| |
 ||0111 11HH HHL1 1LLL|||-|-| |
 |MOV Rd, Rs|1000 00dd ddds ssss|8000-83FF|Rd <- Rs|-|-| |
 |MOVM Rd, Rs|1000 01dd ddds ssss|8400-87FF|(X … X+(R mod 8)) <- (R-(X mod 8) … R)|-|-| |
