@@ -38,9 +38,9 @@
 |PSAI I|`0111 0iii iiii iiii`|`7000-77FF`|SA ← i|-|-| |
 |PLAI I|`0111 10ii iii- -iii`|`7800-7BE7`|LA ← i|-|-| |
 |STLS|`0111 11-- ---0 0---`|`7C00-7FE7`|(LA) ← (SA)<br>LA ← LA+1<br>SA ← SA+1|-|-| |
-|STLSA|`0111 11ii iii0 1iii`|`7C08-7FEF`|(I)LCDRAM ← (SA)<br>SA ← SA+1|-|-| |
+|STLSA A|`0111 11ii iii0 1iii`|`7C08-7FEF`|(I)LCDRAM ← (SA)<br>SA ← SA+1|-|-| |
 |STLI I|`0111 11ii iii1 0iii`|`7C10-7FF7`|(LA)LCDRAM ← i<br>LA ← LA+1|-|-| |
-|STLIA|`0111 11ii iii1 1iii`|`7C18-7FFF`|(I)LCDRAM ← i|-|-| |
+|STLIA A|`0111 11ii iii1 1iii`|`7C18-7FFF`|(I)LCDRAM ← i|-|-| |
 |MOV Rd, Rs|`1000 00dd ddds ssss`|`8000-83FF`|Rd ← Rs|-|-| |
 |MOVM Rd, Rs|`1000 01dd ddds ssss`|`8400-87FF`|(X … X+(R % 8)) ← (R-(X % 8) … R)|-|-| |
 |LDI R, I|`1000 10RR RRRI III-`|`8800-8BFF`|Rn ← I|-|-| |
