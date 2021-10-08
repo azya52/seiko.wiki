@@ -1,5 +1,3 @@
-# Function Description
-
 ## General Purpose Registers
 
 The internal RAM is organized as 256 x 4-bit general purpose registers divided into two register set: Main and Additional.
