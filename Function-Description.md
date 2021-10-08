@@ -1,12 +1,5 @@
 # Function Description
 
-[General Purpose Registers](#general-purpose-registers)  
-[Main Register Set](#main-register-set)  
-[Special Function Registers](#special-function-registers)  
-[Stack](#stack)  
-[Instruction Execution Time](#instruction-execution-time)  
-[LCD Controller](#lcd-Controller) 
-
 ## General Purpose Registers
 
 The internal RAM is organized as 256 x 4-bit general purpose registers divided into two register set: Main and Additional.
