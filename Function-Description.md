@@ -4,7 +4,7 @@
 
 The internal RAM is organized as 256 x 4-bit general purpose registers divided into two register set: Main and Additional.
 
-### Main Register Set:
+### Main Register Set
 Divided into four banks B0..B3, each of which contains 4 pages of 8 nibbles:
 
 Bank 0
@@ -34,7 +34,7 @@ Bank 3
 Instructions can use any of the 32 nibbles of the current bank of the main register set, as a source, destination, or both.  
 Up to 8 adjacent registers within the same page can be combined to handle up to 32-bit data. The little—endian order is used.
 
-### Additional Register Set:
+### Additional Register Set
 Repeats the structure of the main register set, but can only be used to copy values from/to the main register.
 
 ## Special Function Registers
