@@ -46,28 +46,28 @@ Interrupt flags.
 - SR0.0 — Timer0 interrupt flag
 - SR0.1 — Timer1 interrupt flag
 - SR0.2 — Buttons interrupt flag
-- SR0.3 — Inductive serial port (ISR) interrupt flag
+- SR0.3 — Inductive serial port (ISP) interrupt flag
   
 *WRITE:*
 - No effect
 	
 ### SR1
-ISR interrupt flags. 
+ISP interrupt flags. 
   
 *READ:*
-- SR1.0 — ISR receive interrupt flag, through buffer (even if with an error)
-- SR1.1 — ISR receive interrupt flag, through (SA)  
-- SR1.2 — ISR transmit interrupt flag, through buffer  
-- SR1.3 — ISR transmit interrupt flag, through (SA)  
+- SR1.0 — ISP receive interrupt flag, through buffer (even if with an error)
+- SR1.1 — ISP receive interrupt flag, through (SA)  
+- SR1.2 — ISP transmit interrupt flag, through buffer  
+- SR1.3 — ISP transmit interrupt flag, through (SA)  
   
 *WRITE:*
 - Any value clears SR1 and SR0.3
 
 ### SR2
-Some flags associated with ISR.  
+Some flags associated with ISP.  
   
 *READ:* 
-- SR2.0 — ISR receive error  
+- SR2.0 — ISP receive error  
 - SR2.1 — ?  
 - SR2.2 — ?  
 - SR2.3 — ?  
@@ -84,9 +84,9 @@ Some flags associated with ISR.
 - SR3.3 — ? (always 0)  
   
 *WRITE:*  
-ISR control.  
+ISP control.  
 - SR3.0  
-		0: Transmit/receive through ISR buffer registers  
+		0: Transmit/receive through ISP buffer registers  
 		1: Transmit/receive from/to SRAM through (SA) (Number of transmitted bytes = 256 - SA % 256)  
 - SR3.1  
 		0: Transmitter disable  
@@ -103,34 +103,34 @@ ISR control.
 - SR4.3 — ? (always 0)  
   
 *WRITE:*  
-ISR control.  
+ISP control.  
 - SR4.0  
-		1: Start ISR transmitting  
+		1: Start ISP transmitting  
 - SR4.1  
 		1: ? Receiver enable  
 - SR4.2 — ?  
 - SR4.3 — ?
 	
 ### SR5
-ISR buffers, most significant nibble.  
+ISP buffers, most significant nibble.  
 
 *READ:*  
-ISR receive data buffer  
+ISP receive data buffer  
 - Get received/transmitted data (if SR4.1 = 1)  
   
 *WRITE:*  
-ISR transmit data buffer  
+ISP transmit data buffer  
 - Loads data to be transmitted  
 	
 ### SR6
-ISR buffers, least significant nibble.  
+ISP buffers, least significant nibble.  
 
 *READ:*  
-ISR receive data buffer  
+ISP receive data buffer  
 - Get received/transmitted data (if SR4.1 = 1)  
   
 *WRITE:*  
-ISR transmit data buffer  
+ISP transmit data buffer  
 - Loads data to be transmitted
 	
 ### SR7
@@ -277,8 +277,8 @@ For multi-nibbles instructions, the execution time increases in multiples of the
 
 *Example:*
 ```
-	ADD RA0, RA1 ;8 cicles, 244.14us
-	ADDM RA0, RB7 ;64 cicles, 1953.13us
+	ADD RA0, RA1 ;8 cycles, 244.14us
+	ADDM RA0, RB7 ;64 cycles, 1953.13us
 ```
 
 ## LCD Controller
