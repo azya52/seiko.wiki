@@ -112,22 +112,26 @@ ISR control.
 - SR4.3 — ?
 	
 ### SR5
-ISR buffer, most significant nibble.  
+ISR buffers, most significant nibble.  
 
 *READ:*  
+ISR receive data buffer  
 - Get received/transmitted data (if SR4.1 = 1)  
   
 *WRITE:*  
-- Loads data to be transmitted (if SR3.1 = 1)  
+ISR transmit data buffer  
+- Loads data to be transmitted  
 	
 ### SR6
-ISR buffer, least significant nibble.  
+ISR buffers, least significant nibble.  
 
 *READ:*  
+ISR receive data buffer  
 - Get received/transmitted data (if SR4.1 = 1)  
   
 *WRITE:*  
-- Loads data to be transmitted (if SR3.1 = 1)  
+ISR transmit data buffer  
+- Loads data to be transmitted
 	
 ### SR7
 Button interrupt flags.  
