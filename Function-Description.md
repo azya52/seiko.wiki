@@ -43,22 +43,22 @@ There a 16 x 4-bit registers. Writing to these registers does not always corresp
 Interrupt flags.  
   
 *READ:*
-- SR0.0 — Timer0 interrupt
-- SR0.1 — Timer1 interrupt
-- SR0.2 — Buttons interrupt
-- SR0.3 — Inductive serial port (ISR) interrupt
+- SR0.0 — Timer0 interrupt flag
+- SR0.1 — Timer1 interrupt flag
+- SR0.2 — Buttons interrupt flag
+- SR0.3 — Inductive serial port (ISR) interrupt flag
   
 *WRITE:*
 - No effect
 	
 ### SR1
-Some flags associated with inductive serial port. 
+ISR interrupt flags. 
   
 *READ:*
-- SR1.0 — Received byte on ISR (if SR3.1 ← 0)  
-- SR1.1 — ?  
-- SR1.2 — Received byte on ISR (if SR3.1 ← 1)  
-- SR1.3 — ?  
+- SR1.0 — ISR receive interrupt flag, through buffer (even if with an error)
+- SR1.1 — ISR receive interrupt flag, through (SA)  
+- SR1.2 — ISR transmit interrupt flag, through buffer  
+- SR1.3 — ISR transmit interrupt flag, through (SA)  
   
 *WRITE:*
 - Any value clears SR1 and SR0.3
@@ -67,7 +67,7 @@ Some flags associated with inductive serial port.
 Some flags associated with ISR.  
   
 *READ:* 
-- SR2.0 — Receive error on ISR  
+- SR2.0 — ISR receive error  
 - SR2.1 — ?  
 - SR2.2 — ?  
 - SR2.3 — ?  
@@ -84,11 +84,13 @@ Some flags associated with ISR.
 - SR3.3 — ? (always 0)  
   
 *WRITE:*  
-Some association with ISR.  
+ISR control.  
 - SR3.0  
-		0: ? ISR interrupt enable  
-		1: ? ISR interrupt disable  
-- SR3.1 — ?  
+		0: Transmit/receive through ISR buffer registers  
+		1: Transmit/receive from/to SRAM through (SA) (Number of transmitted bytes = 256 - SA % 256)  
+- SR3.1  
+		0: Transmitter disable  
+		1: Transmitter enable  
 - SR3.2 — ?  
 - SR3.3 — ?
 	
@@ -101,29 +103,31 @@ Some association with ISR.
 - SR4.3 — ? (always 0)  
   
 *WRITE:*  
-Some association with ISR data receiving.  
-- SR4.0 — ?  
+ISR control.  
+- SR4.0  
+		1: Start ISR transmitting  
 - SR4.1  
-		0: ?  
-		1: ISR receive mode  
+		1: ? Receiver enable  
 - SR4.2 — ?  
 - SR4.3 — ?
 	
 ### SR5
-  
-*READ:*
-- Most significant nibble received on ISR  
+ISR buffer, most significant nibble.  
+
+*READ:*  
+- Get received/transmitted data (if SR4.1 = 1)  
   
 *WRITE:*  
-- No effect
+- Loads data to be transmitted (if SR3.1 = 1)  
 	
 ### SR6
+ISR buffer, least significant nibble.  
+
+*READ:*  
+- Get received/transmitted data (if SR4.1 = 1)  
   
-*READ:*
-- Least significant nibble received on ISR  
-  
-*WRITE:*
-- No effect
+*WRITE:*  
+- Loads data to be transmitted (if SR3.1 = 1)  
 	
 ### SR7
 Button interrupt flags.  
