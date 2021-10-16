@@ -112,7 +112,7 @@ ISP control.
 - SR4.3 — ?
 	
 ### SR5
-ISP buffers, most significant nibble.  
+ISP buffers, high nibble.  
 
 *READ:*  
 ISP receive data buffer  
@@ -123,7 +123,7 @@ ISP transmit data buffer
 - Loads data to be transmitted  
 	
 ### SR6
-ISP buffers, least significant nibble.  
+ISP buffers, low nibble.  
 
 *READ:*  
 ISP receive data buffer  
