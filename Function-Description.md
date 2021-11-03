@@ -259,7 +259,7 @@ Timer0 value.
   
 *WRITE:*
 - SR15.0  
-		1: 1-shot beep  
+		1: 1-short beep  
 - SR15.1  
 		1: Beep tone generator disable  
 - SR15.2  
