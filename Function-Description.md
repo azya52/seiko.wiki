@@ -27,7 +27,7 @@ Bank 3
 > Page 3: R24 .. R31  
 
 Instructions can use any of the 32 nibbles of the current bank of the main register set, as a source, destination, or both.  
-Up to 8 adjacent registers within the same page can be combined to handle up to 32-bit data. The little—endian order is used.
+Up to 8 adjacent registers within the same page can be combined to handle up to 32-bit data. The little-endian order is used.
 
 ## Special Function Registers
 
