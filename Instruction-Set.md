@@ -34,7 +34,7 @@
 |LDSM R, r|`0110 01RR RRR- 1rrr`|`6408-6FEF`|(R..r) ← (SA)SRAM; SA ← SA+(r-(R % 8))|-|-| |
 |STSM R, r|`0110 01RR RRR- 0rrr`|`6400-6FFF`|(SA)SRAM ← (R..r); SA ← SA+(r-(R % 8))|-|-| |
 |STLM R, r|`0110 10RR RRR- -rrr`|`6800-6BFF`|(LA)LCDRAM←(R … r); LA←LA+(r-(R % 8))|-|-| |
-|STL R|`0110 11ss sss- ----`|`6C00-6FE0`|(LA)LCDRAM ← Rs & 0x30<br> LA ← LA+1|-|-| |
+|STL R|`0110 11ss sss- ----`|`6C00-6FE0`|(LA)LCDRAM ← Rs | 0x30<br> LA ← LA+1|-|-| |
 |PSAI I|`0111 0iii iiii iiii`|`7000-77FF`|SA ← i|-|-| |
 |PLAI I|`0111 10ii iii- -iii`|`7800-7BE7`|LA ← i|-|-| |
 |STLS|`0111 11-- ---0 0---`|`7C00-7FE7`|(LA) ← (SA)<br>LA ← LA+1<br>SA ← SA+1|-|-| |
