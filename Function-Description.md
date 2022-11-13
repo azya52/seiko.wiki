@@ -219,19 +219,19 @@ Timer0 interrupt flags.
 Timer0 interrupt control.  
   
 *READ:*
-- SR12.0 — Timer0 overflow interrupt disabled  
-- SR12.1 — Timer0 1/4 sec. interrupt disabled  
-- SR12.2 — Timer0 1/16 sec. interrupt disabled  
-- SR12.3 — Timer0 1/32 sec. interrupt disabled  
+- SR13.0 — Timer0 overflow interrupt disabled  
+- SR13.1 — Timer0 1/4 sec. interrupt disabled  
+- SR13.2 — Timer0 1/16 sec. interrupt disabled  
+- SR13.3 — Timer0 1/32 sec. interrupt disabled  
   
 *WRITE:*  
-- SR12.0  
+- SR13.0  
 		1: Disable Timer0 overflow interrupt  
-- SR12.1  
+- SR13.1  
 		1: Disable Timer0 1/4 sec. interrupt  
-- SR12.2  
+- SR13.2  
 		1: Disable Timer0 1/16 sec. interrupt  
-- SR12.3  
+- SR13.3  
 		1: Disable Timer0 1/32 sec. interrupt  
 
 ### SR14
