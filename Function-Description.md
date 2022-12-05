@@ -72,10 +72,7 @@ Some flags associated with ISP.
 ### SR3
   
 *READ:*
-- SR3.0 — Timer1 overflow flag, clearing by reading  
-- SR3.1 — ? (always 0)  
-- SR3.2 — ? (always 0)  
-- SR3.3 — ? (always 0)  
+Number (0-3) of timer1 overflows since previous read SR3 (?)
   
 *WRITE:*  
 ISP control.  
@@ -91,11 +88,8 @@ ISP control.
 ### SR4
   
 *READ:*
-- SR4.0 — Timer0 overflow flag, clearing by reading  
-- SR4.1 — ? (always 0)  
-- SR4.2 — ? (always 0)  
-- SR4.3 — ? (always 0)  
-  
+Number (0-3) of timer0 overflows since previous read SR4 (?)
+
 *WRITE:*  
 ISP control.  
 - SR4.0  
