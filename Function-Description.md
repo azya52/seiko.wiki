@@ -34,25 +34,25 @@ Up to 8 adjacent registers within the same page can be combined to handle up to 
 There a 16 x 4-bit registers. Writing to these registers does not always correspond to their contents, therefore different descriptions for reading and writing are given.
 
 ### SR0
-Interrupt flags.  
+Event flags.  
   
 *READ:*
-- SR0.0 — Timer0 interrupt flag
-- SR0.1 — Timer1 interrupt flag
-- SR0.2 — Buttons interrupt flag
-- SR0.3 — Inductive serial port (ISP) interrupt flag
+- SR0.0 — Timer0 event flag
+- SR0.1 — Timer1 event flag
+- SR0.2 — Buttons event flag
+- SR0.3 — Inductive serial port (ISP) event flag
   
 *WRITE:*
 - No effect
 	
 ### SR1
-ISP interrupt flags. 
+ISP flags. 
   
 *READ:*
-- SR1.0 — ISP receive interrupt flag, through buffer (even if with an error)
-- SR1.1 — ISP receive interrupt flag, through (SA)  
-- SR1.2 — ISP transmit interrupt flag, through buffer  
-- SR1.3 — ISP transmit interrupt flag, through (SA)  
+- SR1.0 — ISP receive flag, through buffer registers (even if with an error)
+- SR1.1 — ISP receive flag, through DMA (SA)
+- SR1.2 — ISP transmit flag, through buffer registers
+- SR1.3 — ISP transmit flag, through DMA (SA)
   
 *WRITE:*
 - Any value clears SR1 and SR0.3
@@ -122,7 +122,7 @@ ISP transmit data buffer
 - Loads data to be transmitted
 	
 ### SR7
-Button interrupt flags.  
+Button press flags.  
   
 *READ:*
 - SR7.0 — LEFT  
@@ -146,7 +146,7 @@ Button pressed flags.
 - No effect
 	
 ### SR9
-Timer1 interrupt flags.  
+Timer1 flags.  
   
 *READ:*
 - SR9.0 — Timer1 stopwatch clear flag (LEFT is pressed while the stopwatch is stopped)  
@@ -190,7 +190,7 @@ Timer1 split value (when the LEFT is pressed while the stopwatch is running SR11
 - No effect.  
 	
 ### SR12
-Timer0 interrupt flags.  
+Timer0 flags.  
   
 *READ:*
 - SR12.0 — Timer0 overflow flag
@@ -210,21 +210,21 @@ Timer0 interrupt flags.
 
 	
 ### SR13
-Timer0 interrupt control.  
+Timer0 control.  
   
 *READ:*
-- SR13.0 — Timer0 overflow interrupt disabled  
-- SR13.1 — Timer0 1/4 sec. interrupt disabled  
-- SR13.2 — Timer0 1/16 sec. interrupt disabled  
-- SR13.3 — Timer0 1/32 sec. interrupt disabled  
+- SR13.0 — Timer0 overflow disabled  
+- SR13.1 — Timer0 1/4 sec. disabled  
+- SR13.2 — Timer0 1/16 sec. disabled  
+- SR13.3 — Timer0 1/32 sec. disabled  
   
 *WRITE:*  
 - SR13.0  
-		1: Disable Timer0 overflow interrupt  
+		1: Disable Timer0 overflow  
 - SR13.1  
-		1: Disable Timer0 1/4 sec. interrupt  
+		1: Disable Timer0 1/4 sec.  
 - SR13.2  
-		1: Disable Timer0 1/16 sec. interrupt  
+		1: Disable Timer0 1/16 sec.  
 - SR13.3  
 		1: Disable Timer0 1/32 sec. interrupt  
 
