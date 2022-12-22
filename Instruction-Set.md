@@ -53,7 +53,7 @@
 |RET|`1011 0000 0000 0000`|`B000`|PC ← STACK|-|-| |
 |CPFJR R,a|`1011 01RR RRRa aaaa`|`B400-B7FF`|if (R=4) PC ← PC+a|-|-| |
 |IJMR R|`1011 10RR RRR- ----`|`B800-BBFF`|PC ← PC + R|-|-| |
-|WFI|`1011 11-- ---- ----`|`BC00-BFFF`|IF (IO0 != 0) PC ← PC + 1|-|-|Wait for Interrupt|
+|WFE|`1011 11-- ---- ----`|`BC00-BFFF`|IF (IO0 != 0) PC ← PC + 1|-|-|Wait for Event|
 |JMP A|`1100 AAAA AAAA AAAA`|`C000-СFFF`|PC ← A|-|-| |
 |JZ A|`1101 00AA AAAA AAAA`|`D000-D3FF`|if (Z=1) PC ← A+0xC00|-|-| |
 |JNZ A|`1101 01AA AAAA AAAA`|`D400-D7FF`|if (Z=0) PC ← A+0xC00|-|-| |
