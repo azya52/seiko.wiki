@@ -273,11 +273,14 @@ For multi-nibbles instructions, the execution time increases in multiples of the
 
 # LCD Controller
 
+
 ## Display Data RAM
 8 bit wide RAM occupy addresses 0x0 - 0x39.
+Stores display data represented in 8-bit [character codes](https://github.com/azya52/seiko/blob/master/misc/charset.png)
 
-## Blink Attribute RAM
+## Display Attribute RAM
 1 bit wide RAM occupy addresses 0x40 - 0x67.
+Stores the blink attribute (0x1: on, 0x0: off) for the corresponding character in DDRAM
 
 ## Control Registers
 Control registers occupy addresses 0x70 - 0x7F.
