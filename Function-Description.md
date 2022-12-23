@@ -1,3 +1,5 @@
+# CPU
+
 ## General Purpose Registers
 
 The internal RAM is organized as 128 x 4-bit general purpose registers, divided into four banks B0..B3, each of which contains 4 pages of 8 nibbles:
@@ -269,7 +271,7 @@ For multi-nibbles instructions, the execution time increases in multiples of the
 	ADDM RA0, RB7 ;64 cycles, 1953.13us
 ```
 
-## LCD Controller
+# LCD Controller
 
 ## Display Data RAM
 8 bit wide RAM occupy addresses 0x0 - 0x39.
