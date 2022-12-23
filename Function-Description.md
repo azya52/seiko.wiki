@@ -270,3 +270,69 @@ For multi-nibbles instructions, the execution time increases in multiples of the
 ```
 
 ## LCD Controller
+## Control Registers
+### 0x70
+Display Сonfiguration (top half), 2 bit.
+- 0: normal
+- 1: horizontal reflection
+- 2: horizontal and vertical reflection
+- 3: horizontal and vertical reflection
+
+### 0x71
+Display Сonfiguration (bottom half), 2 bit.
+- 0: horizontal and vertical reflection
+- 1: vertical reflection
+- 2: normal
+- 3: normal
+
+### 0x72
+?
+
+### 0x73
+?
+
+### 0x74
+Display Refresh Control (Scanning pointer autoincrement on/off), 1 bit.
+- 0: enable
+- 1: disable
+
+### 0x75
+Blink Mode, 1 bit.
+- 0: Blink to white
+- 1: Blink to black
+
+### 0x76
+Display Test, 1 bit.
+- 0: Normal mode
+- 1: Test Mode (full screen 0xFF)
+
+### 0x77
+Draw Mode, 1 bit.
+- 0: Char mode
+- 1: Direct mode
+
+### 0x78
+Auto Display Refresh Control, 1 bit.
+- 0: Disable
+- 1: Enable (4 FPS)
+
+### 0x79
+Contrast increase, any value.
+
+### 0x7A
+Сontrast decrease, any value.
+
+### 0x7B
+Clear control registers, any value.
+
+### 0x7C
+Force display refresh after the current one ends (Reset scanning pointer after reaching 512), any value.
+
+### 0x7D
+Clear display, any value.
+
+### 0x7E
+Clear blink attributes, any value.
+
+### 0x7F
+Force display refresh (Reset scanning pointer immediately), any value.
