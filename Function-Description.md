@@ -270,7 +270,16 @@ For multi-nibbles instructions, the execution time increases in multiples of the
 ```
 
 ## LCD Controller
+
+## Display Data RAM
+8 bit wide RAM occupy addresses 0x0 - 0x39.
+
+## Blink Attribute RAM
+1 bit wide RAM occupy addresses 0x40 - 0x67.
+
 ## Control Registers
+Control registers occupy addresses 0x70 - 0x7F.
+
 ### 0x70
 Display Сonfiguration (top half), 2 bit.
 - 0: normal
