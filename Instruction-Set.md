@@ -17,9 +17,9 @@
 |CPI R, I|`0011 10RR RRRI III-`|`3800-3BFF`|R - I; С←(R<I) Z←(R=I)|Z|C| |
 |LCRB|`0011 110- ---B B---`|`3C00-3C18`|curent_bank ← B|-|-| |
 |LARB|`0011 111- ---B B---`|`3E00-3E18`|additional_bank ← B|-|-| |
-|ANDI X, I|`0100 00XX XXXI III-`|`4000-43FF`|X ← X AND I|Z|-| |
-|ORI X, I|`0100 01XX XXXI III-`|`4400-47FF`|X ← X OR I|-|-| |
-|XORI X, I|`0100 10XX XXXI III-`|`4800-4BFF`|X ← X XOR I|-|-| |
+|ANDI R, I|`0100 00RR RRRI III-`|`4000-43FF`|R ← R AND I|Z|-| |
+|ORI R, I|`0100 01RR RRRI III-`|`4400-47FF`|R ← R OR I|-|-| |
+|XORI R, I|`0100 10RR RRRI III-`|`4800-4BFF`|R ← R XOR I|-|-| |
 |INC R, r|`0100 11RR RRR0 0rrr`|`4C00-4FE7`|(r … R) ← (r … R) + 1|-|C| |
 |INCB R, r|`0100 11RR RRR0 1rrr`|`4C08-4FEF`|(r … R) ← to10((r … R) + 1)|-|C| |
 |DEC R, r|`0100 11RR RRR1 0rrr`|`4С10-4FF7`|(r … R) ← (r … R) - 1|Z|C| |
@@ -47,7 +47,7 @@
 |CLRM R, r|`1000 11RR RRR- -rrr`|`8C00-8FFF`|(R … r) ← 0|-|-| |
 |MVAC E, R|`1001 00EE EEER RRRR`|`9000-93FF`|A( E ) ← C( R )|-|-| |
 |MVACM E, R|`1001 01EE EEER RRRR`|`9400-97FF`|A(E … E+(R % 8)) ← C(R-(E % 8) … R)|-|-| |
-|MVCA R, E|`1001 10RR RRRE EEEE`|`9800-9BFF`|C( X ) ← A( E )|-|-| |
+|MVCA R, E|`1001 10RR RRRE EEEE`|`9800-9BFF`|C( R ) ← A( E )|-|-| |
 |MVCAM R, E|`1001 11RR RRRE EEEE`|`9C00-9FFF`|C(R … R+(E % 8)) ← A(E-(R % 8) … E)|-|-| |
 |CALL A|`1010 AAAA AAAA AAAA`|`A000-AFFF`|PC ← A; STACK ← PC+1|-|-| |
 |RET|`1011 0000 0000 0000`|`B000`|PC ← STACK|-|-| |
