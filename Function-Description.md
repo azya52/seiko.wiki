@@ -340,7 +340,7 @@ Contrast increase, any value.
 Clear control registers, any value.
 
 ### 0x7C
-Force display refresh after the current one ends (Reset scanning pointer after reaching 1024), any value.
+Force display refresh after the current one ends (Reset scanning pointer after reaching 512), any value.
 
 ### 0x7D
 Clear display, any value.
