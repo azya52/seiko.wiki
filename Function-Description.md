@@ -306,7 +306,7 @@ Display Сonfiguration (bottom half), 2 bit.
 ?
 
 ### 0x74
-Display Refresh Control (Scanning pointer autoincrement on/off), 1 bit.
+Display Refresh Control, 1 bit.
 - 0: enable
 - 1: disable
 
