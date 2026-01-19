@@ -164,7 +164,7 @@ Timer1 flags.
 - SR9.2  
 		1: Clear SR9.2, if after that SR9 == 0 clear SR0.1  
 - SR9.3  
-		1: Clear SR9.3, if after that SR9 == 0 clear SR0.1  
+		?
 		
 ### SR10
 Timer1 value and control.  
