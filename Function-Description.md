@@ -154,7 +154,7 @@ Timer1 flags.
 - SR9.0 — Timer1 stopwatch clear flag (LEFT is pressed while the stopwatch is stopped)  
 - SR9.1 — Timer1 stopwatch split flag (LEFT is pressed while the stopwatch is running)  
 - SR9.2 — Timer1 overflow flag  
-- SR9.3 — Timer1 stopwatch running flag (RIGHT is pressed)  
+- SR9.3 — Timer1 enable flag
   
 *WRITE:*
 - SR9.0  
